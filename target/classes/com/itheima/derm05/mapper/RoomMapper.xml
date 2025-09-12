@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.derm05.mapper.RoomMapper">
+    <insert id="insert" parameterType="com.itheima.derm05.pojo.Room">
+        insert into room (id, building_id, name, capacity, occupied, qr_code)
+        values (#{id}, #{buildingId}, #{name}, #{capacity}, #{occupied}, #{qrCode})
+    </insert>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete
+        from room
+        where id = #{id}
+    </delete>
+
+    <update id="update" parameterType="com.itheima.derm05.pojo.Room">
+        update room
+        <set>
+            <if test="buildingId != null">building_id = #{buildingId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="occupied != null">occupied = #{occupied},</if>
+            <if test="qrCode != null">qr_code = #{qrCode},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.itheima.derm05.pojo.Room">
+        select *
+        from room
+        where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.itheima.derm05.pojo.Room">
+        select *
+        from room
+    </select>
+
+
+    <select id="selectByRoomId" parameterType="java.lang.Integer" resultType="com.itheima.derm05.pojo.Room">
+        select *
+        from room
+        where id = #{roomId}
+    </select>
+
+
+    <select id="selectByBuildingId" parameterType="java.lang.Integer" resultType="com.itheima.derm05.pojo.Room">
+        select *
+        from room
+        where building_id = #{buildingId}
+    </select>
+</mapper>

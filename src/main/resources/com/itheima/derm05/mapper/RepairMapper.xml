@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.derm05.mapper.RepairMapper">
+    <insert id="insert" parameterType="com.itheima.derm05.pojo.Repair">
+        insert into repair (id, student_no, bed_id, description, photo_url, status, create_time, update_time)
+        values (#{id}, #{studentNo}, #{bedId}, #{description}, #{photoUrl}, #{status},NOW(), NOW())
+    </insert>
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete
+        from repair
+        where id = #{id}
+    </delete>
+    <update id="update" parameterType="com.itheima.derm05.pojo.Repair">
+        update repair
+        <set>
+
+            <if test="status != null">status = #{status},</if>
+
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="com.itheima.derm05.pojo.Repair">
+        select *
+        from repair
+        where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.itheima.derm05.pojo.Repair">
+        select *
+        from repair
+    </select>
+
+    <select id="selectByStudentNo" parameterType="java.lang.String" resultType="com.itheima.derm05.pojo.Repair">
+        select *
+        from repair
+        where student_no = #{studentNo}
+    </select>
+</mapper>
