@@ -5,10 +5,7 @@ import com.itheima.derm05.pojo.Student;
 import com.itheima.derm05.pojo.User;
 import com.itheima.derm05.service.StudentService;
 import com.itheima.derm05.service.UserService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.Map;
@@ -21,7 +18,7 @@ public class AuthController {
     @Resource
     private UserService userService;
 
-    @RequestMapping("/login")
+    @RequestMapping(path = "/login", method = RequestMethod.POST)
     public String login(@RequestBody User user) {
         User user1 = userService.login(user);
         if (user1 != null) {
@@ -30,7 +27,7 @@ public class AuthController {
         return "登录失败";
     }
 
-    @RequestMapping("/register")
+    @RequestMapping(path = "/register", method = RequestMethod.POST)
     public String register(@RequestBody User user) {
         userService.insert(user);
         return "注册成功";
@@ -39,7 +36,7 @@ public class AuthController {
     @Resource
     private StudentService studentService;
 
-    @RequestMapping("/loginWx")
+    @RequestMapping(path = "/loginWx", method = RequestMethod.POST)
     public Object loginWx(@RequestBody User user) {
         if (user == null || user.getOpenId() == null) {
             return "Invalid user or openId";
